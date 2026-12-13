@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "win-uia": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "<PATH_TO_WIN_UIA_MCP>",
+        "win-uia-mcp",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "WIN_UIA_MCP_CONFIG": "<PATH_TO_WIN_UIA_MCP>\\config.yaml"
+      }
+    }
+  }
+}

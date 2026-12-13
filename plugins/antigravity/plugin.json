@@ -1,0 +1,11 @@
+{
+  "name": "win-uia-control",
+  "displayName": "WinUIA Desktop Control",
+  "description": "Ultra-low-token Windows desktop automation with 3-layer perception (UIA -> 0.2s WinRT OCR -> Screenshot), 0-token frame diff, and a minimalist interactive security control panel.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 WinUIA 控制面板查看当前护栏与省 Token 统计",
+    "列出当前桌面窗口并用 Layer 1 UIA 扫描目标应用",
+    "用 win_batch 高速完成一组连续桌面操作"
+  ]
+}

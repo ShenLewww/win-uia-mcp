@@ -1,0 +1,4 @@
+- insert:
+    - id: win-uia
+      name: dsh-win-uia
+      config: {}

@@ -1,0 +1,115 @@
+{
+  "name": "dsh-win-uia",
+  "version": "0.1.0",
+  "description": "Windows 桌面操控控制面板（WinUIA MCP）：三层感知省 Token 看板、按 DSH 工作区差异化权限控制（完整操控 / 只读感知 / 禁用）、一键急停与屏幕底部不抢焦点全局热键审批浮卡、自身 Harness 保护开关、实时脱敏操作流与环境一键体检。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "windows",
+    "uia",
+    "desktop-control",
+    "mcp"
+  ],
+  "license": "MIT",
+  "author": "ShenLewww",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShenLewww/win-uia-mcp.git",
+    "directory": "plugins/dsh"
+  },
+  "homepage": "https://github.com/ShenLewww/win-uia-mcp/tree/main/plugins/dsh#readme",
+  "bugs": {
+    "url": "https://github.com/ShenLewww/win-uia-mcp/issues"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/store.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    },
+    "capabilities": [
+      "fs:read",
+      "fs:write",
+      "tools:guard",
+      "webServer"
+    ]
+  },
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "WinUIA 桌面操控面板",
+    "summary": "DSH 专属 Windows 桌面操控控制面板：按工作区差异化授权、三层省 Token/省费看板、一键急停、底部不抢焦点全局热键果冻音审批浮卡与环境一键体检。",
+    "categories": [
+      "桌面操控",
+      "安全",
+      "Web UI"
+    ],
+    "surfaces": [
+      "host",
+      "web"
+    ],
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+      "node": ">=20"
+    }
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-profile",
+      "artifact": "cordis.patch.yml"
+    },
+    "install": {
+      "mode": "transactional",
+      "adapter": "profile-bundle",
+      "failurePolicy": "generation-rollback",
+      "touchesCurrentBeforeActivation": false
+    },
+    "lifecycle": {
+      "activation": "restart-profile",
+      "dispose": "supported"
+    },
+    "permissions": [
+      "settings:write",
+      "tools:guard",
+      "network:none"
+    ]
+  }
+}

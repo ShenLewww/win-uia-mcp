@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinUIA 控制面板</title>
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <div id="root" class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span id="statusDot" class="pulse-dot is-ok"></span>
+        <div class="brand-text">
+          <h1>WinUIA 控制面板</h1>
+          <p id="statusSubtitle" class="subtitle">正在连接服务…</p>
+        </div>
+      </div>
+      <button id="refreshBtn" class="icon-btn" title="刷新状态" aria-label="刷新状态">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+    </header>
+
+    <section id="killswitchCard" class="hero-card">
+      <div class="hero-left">
+        <div class="hero-eyebrow" id="ksEyebrow">安全护栏运行中</div>
+        <div class="hero-title" id="ksTitle">桌面操控已就绪</div>
+        <div class="hero-meta">
+          <span class="kbd" id="ksHotkey">CTRL+ALT+F12</span> 急停
+          <span class="sep">·</span>
+          <span class="kbd" id="ksResume">ESC</span> 恢复
+        </div>
+      </div>
+      <button id="ksToggleBtn" class="ks-btn" type="button">
+        <span class="ks-btn-label" id="ksBtnLabel">一键急停</span>
+      </button>
+    </section>
+
+    <section class="stats-strip" aria-label="三层省 Token 统计">
+      <div class="stat-tile">
+        <span class="stat-label">已省截图</span>
+        <strong class="stat-value" id="statSavedShots">0</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">估算省 Token</span>
+        <strong class="stat-value" id="statSavedTokens">0</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">平均感知耗时</span>
+        <strong class="stat-value" id="statAvgMs">--</strong>
+      </div>
+    </section>
+
+    <div class="layer-bar-wrap">
+      <div class="layer-bar" role="img" aria-label="三层感知占比">
+        <div id="barL1" class="bar-seg seg-l1" style="width: 70%"></div>
+        <div id="barL2" class="bar-seg seg-l2" style="width: 25%"></div>
+        <div id="barL3" class="bar-seg seg-l3" style="width: 5%"></div>
+      </div>
+      <div class="layer-legend">
+        <span><i class="dot dot-l1"></i>L1 UIA <b id="cntL1">0</b></span>
+        <span><i class="dot dot-l2"></i>L2 OCR <b id="cntL2">0</b></span>
+        <span><i class="dot dot-l3"></i>L3 截图 <b id="cntL3">0</b></span>
+        <span class="legend-blocked">拦截 <b id="cntBlocked">0</b></span>
+      </div>
+    </div>
+
+    <nav class="segmented" role="tablist">
+      <div id="segSlider" class="seg-slider"></div>
+      <button class="seg-tab is-active" data-tab="guard" role="tab" aria-selected="true">护栏与开关</button>
+      <button class="seg-tab" data-tab="audit" role="tab" aria-selected="false">实时操作流</button>
+      <button class="seg-tab" data-tab="blacklist" role="tab" aria-selected="false">黑名单规则</button>
+    </nav>
+
+    <main class="panels">
+      <!-- Tab 1: Guard & Engine Settings -->
+      <section id="tab-guard" class="tab-panel is-active">
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>执行审批模式</h2>
+              <p class="muted">在 Antigravity 信任本 MCP 后，改由屏幕底部居中浮卡原地放行</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <button id="soundToggleBtn" class="chip-btn is-active" type="button">提示音：开</button>
+              <button id="previewPopupBtn" class="link-btn" type="button">预览底部浮卡</button>
+            </div>
+          </div>
+          <div class="mode-seg" id="approvalModeSeg">
+            <div id="modeSlider" class="mode-slider"></div>
+            <button class="mode-btn" data-mode="auto" type="button">全自动</button>
+            <button class="mode-btn is-active" data-mode="confirm_actions" type="button">动作确认</button>
+            <button class="mode-btn" data-mode="strict" type="button">严格确认</button>
+          </div>
+          <div class="mode-foot">
+            <span id="approvalHint" class="muted">只读感知静默放行；点击、输入、热键与批处理从屏幕底部弹出确认卡</span>
+            <span id="snoozeBadge" class="snooze-wrap is-hidden">
+              <span id="snoozeText" class="pill temp">免确认 05:00</span>
+              <button id="clearSnoozeBtn" class="link-btn" type="button">恢复确认</button>
+            </span>
+          </div>
+          <div class="hk-box">
+            <div class="hk-head">
+              <span class="muted">放行快捷键（不抢焦点 · 无需动鼠标）</span>
+              <div id="hkPresetGroup" class="hk-presets">
+                <button class="chip-btn" type="button" data-hk-preset="Enter|5|Esc">Enter / 5 / Esc</button>
+                <button class="chip-btn" type="button" data-hk-preset="Alt+Y|Alt+5|Alt+N">Alt+Y / 5 / N</button>
+                <button class="chip-btn" type="button" data-hk-preset="F8|F9|F10">F8 / F9 / F10</button>
+              </div>
+            </div>
+            <div class="hk-grid">
+              <label class="hk-cell">
+                <span>允许放行</span>
+                <select id="hkAllowSelect" class="hk-select"></select>
+              </label>
+              <label class="hk-cell">
+                <span>5 分免确认</span>
+                <select id="hkSnoozeSelect" class="hk-select"></select>
+              </label>
+              <label class="hk-cell">
+                <span>拒绝操作</span>
+                <select id="hkDenySelect" class="hk-select"></select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>自身 Harness 保护开关</h2>
+              <p class="muted">控制 AI 是否可以操作各 Harness 自身窗口（AI 模型无法自行修改）</p>
+            </div>
+            <label class="switch" title="总保护开关">
+              <input id="masterGuardToggle" type="checkbox" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div id="harnessList" class="harness-list"></div>
+
+          <div id="addHarnessWrap" class="add-harness-wrap">
+            <button id="toggleAddHarnessBtn" class="ghost-add-btn" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>添加 Harness</span>
+            </button>
+            <div class="add-harness-drawer">
+              <div class="add-harness-inner">
+                <div class="add-harness-box">
+                  <div class="sub-head">
+                    <span class="sub-title">从当前桌面窗口一键添加</span>
+                    <button id="rescanAppsBtn" class="link-btn" type="button">重新扫描</button>
+                  </div>
+                  <div id="runningAppsList" class="chip-cloud">
+                    <span class="muted">展开后自动扫描当前窗口…</span>
+                  </div>
+                  <div class="sub-head" style="margin-top: 6px;">
+                    <span class="sub-title">或手动添加进程 / 标题关键词</span>
+                  </div>
+                  <form id="addHarnessForm" class="add-grid">
+                    <input id="newHarnessLabel" type="text" placeholder="名称（如 Cherry Studio）" autocomplete="off" required />
+                    <input id="newHarnessProc" type="text" placeholder="进程名（如 CherryStudio.exe）" autocomplete="off" />
+                    <input id="newHarnessKw" type="text" placeholder="标题关键词（可选）" autocomplete="off" />
+                    <button type="submit" class="primary-mini">添加并锁定</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <h2>感知与帧差参数</h2>
+            <span class="pill subtle">自动热重载</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Layer 2 本地 OCR 引擎</span>
+              <span class="muted">推荐 auto（首选 Windows 原生 WinRT ~0.2s）</span>
+            </div>
+            <div class="pill-group" id="ocrEngineGroup">
+              <button class="chip-btn" data-engine="auto">Auto</button>
+              <button class="chip-btn" data-engine="winrt">WinRT</button>
+              <button class="chip-btn" data-engine="rapidocr">Rapid</button>
+              <button class="chip-btn" data-engine="disabled">关闭</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">帧差判定阈值</span>
+              <span class="muted">画面变化超过此比例即判定操作生效</span>
+            </div>
+            <div class="range-wrap">
+              <input id="diffSlider" type="range" min="0.02" max="1.0" step="0.01" value="0.05" />
+              <span id="diffValue" class="range-val">0.05%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Live Audit Feed -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>实时操作流</h2>
+              <p class="muted">输入文本已自动脱敏 · 每 2.5 秒静默刷新</p>
+            </div>
+            <span class="pill subtle" id="auditCountPill">0 条</span>
+          </div>
+          <div id="auditList" class="audit-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Blacklist Editor -->
+      <section id="tab-blacklist" class="tab-panel">
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>核心敏感进程黑名单</h2>
+              <p class="muted">无论 Harness 开关如何设置，以下进程始终拦截</p>
+            </div>
+          </div>
+          <div id="procChips" class="chip-cloud"></div>
+          <form id="addProcForm" class="inline-form">
+            <input id="addProcInput" type="text" placeholder="添加进程名，如 keepass.exe" autocomplete="off" />
+            <button type="submit" class="primary-mini">添加</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>核心敏感标题关键词</h2>
+              <p class="muted">窗口标题包含以下任意关键词时拒绝感知与点击</p>
+            </div>
+          </div>
+          <div id="kwChips" class="chip-cloud"></div>
+          <form id="addKwForm" class="inline-form">
+            <input id="addKwInput" type="text" placeholder="添加标题关键词，如 网银 / 支付" autocomplete="off" />
+            <button type="submit" class="primary-mini">添加</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+/*__INLINE_JS__*/
+  </script>
+</body>
+</html>

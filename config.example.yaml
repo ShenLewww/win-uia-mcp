@@ -1,0 +1,102 @@
+server:
+  host: "127.0.0.1"
+  port: 8765
+  default_transport: "stdio"        # stdio | streamable-http | sse
+  log_level: "INFO"
+
+security:
+  # Core sensitive targets (always blocked regardless of self_harness_guard)
+  blocked_processes:
+    - "keepass.exe"
+    - "keepassxc.exe"
+    - "1password.exe"
+    - "bitwarden.exe"
+    - "enpass.exe"
+    - "lastpass.exe"
+    - "consent.exe"                 # Windows UAC elevation prompt
+    - "regedit.exe"                 # Registry Editor
+    - "credwiz.exe"                 # Stored User Names and Passwords
+    - "taskmgr.exe"
+
+  blocked_title_keywords:
+    - "密码"
+    - "password"
+    - "1password"
+    - "bitwarden"
+    - "keepass"
+    - "银行"
+    - "网银"
+    - "支付宝"
+    - "微信支付"
+    - "收银台"
+    - "付款"
+    - "支付"
+    - "凭据管理器"
+    - "credential manager"
+    - "注册表编辑器"
+    - "registry editor"
+    - "用户账户控制"
+    - "user account control"
+
+  # Granular per-harness self-protection (auto-detects your host app + customizable in UI panel)
+  self_harness_guard:
+    block_self_harnesses: true
+    auto_detect_parent_host: true   # Automatically detects & locks the parent GUI app spawning win-uia-mcp
+    targets: {}                     # Populated automatically on startup or via "+ 添加 Harness" in the Control Panel
+
+  # Global emergency stop hotkey: Ctrl+Alt+F12 engages killswitch; ESC resumes (registered only while tripped)
+  emergency_hotkey:
+    enabled: true
+    modifiers: ["ctrl", "alt"]
+    key: "f12"
+    resume_key: "esc"
+    allow_hotkey_resume: true
+    state_file: "logs/killswitch.flag"
+
+  # Local rotating audit log (typed text automatically redacted)
+  audit_log:
+    enabled: true
+    path: "logs/audit.log"
+    max_bytes: 5242880              # 5 MB per file
+    backup_count: 5
+    redact_typed_text: true
+
+  # In-plugin bottom-center topmost approval popup (auto | confirm_actions | strict)
+  # Uses WS_EX_NOACTIVATE (zero focus steal) + temporary Win32 global hotkeys + soft jelly chime
+  approval:
+    mode: "confirm_actions"
+    timeout_sec: 30
+    snooze_until: null
+    allow_key: "Enter"
+    snooze_key: "5"
+    deny_key: "Esc"
+    sound_enabled: true
+
+uia:
+  default_max_depth: 8
+  default_max_nodes: 150
+  sparse_node_threshold: 5          # Emit [HINT] / auto-OCR when valid nodes < 5
+  search_timeout_sec: 1.5
+  tree_time_budget_sec: 5.0
+  snapshot_ttl_sec: 300
+
+frame_diff:
+  enabled: true
+  thumb_width: 320
+  post_action_delay_ms: 120
+  pixel_delta_threshold: 15
+  change_threshold_pct: 0.05
+
+ocr:
+  enabled: true
+  engine: "auto"                    # auto (winrt ~0.2s -> rapidocr -> disabled) | winrt | rapidocr | disabled
+  min_confidence: 0.5
+  max_results: 150
+  max_width: 1280                   # RapidOCR fallback downscale width (WinRT uses full res in ~0.2s)
+
+screenshot:
+  default_max_width: 1280
+  default_quality: 75
+  default_annotate: true
+  grid_step: 100
+  save_dir: "logs/screenshots"

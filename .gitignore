@@ -1,0 +1,26 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / pnpm (UI builder)
+node_modules/
+*.tgz
+
+# Local runtime state & personal config (keep config.example.yaml!)
+config.yaml
+logs/
+*.log
+*.flag
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
