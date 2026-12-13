@@ -1,7 +1,7 @@
-# WinUIA MCP (`win-uia-mcp`)
+# SudoWin (`win-uia-mcp`)
 
-> **轻量、高稳定、极省 Token 的 Windows 桌面操控 MCP Server + 原生可视化控制面板**  
-> 三层感知降级（UIA 节点树 → Windows 原生 0.2s WinRT OCR → 按需标框截图）+ 本地 0-Token 帧差验证 + 屏幕底部不抢焦点全局热键审批浮卡。
+> **Windows 桌面授权与自动化中枢**  
+> 轻量、高稳定、极省 Token 的 Windows 原生 MCP Server + DSH / Antigravity 控制面板：三层感知降级（UIA 节点树 → Windows 原生 0.2s WinRT OCR → 按需标框截图）+ 本地 0-Token 帧差验证 + 屏幕底部不抢焦点全局热键审批浮卡。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10-3.12](https://img.shields.io/badge/Python-3.10%20--%203.12-3776ab.svg)](pyproject.toml)

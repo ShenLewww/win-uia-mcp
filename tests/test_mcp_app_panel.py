@@ -176,7 +176,7 @@ def test_mcp_app_resource_and_app_only_tools_over_stdio() -> None:
                     session.read_resource(PANEL_APP_URI), timeout=10.0
                 )
                 html_text = read_res.contents[0].text
-                assert "WinUIA 控制面板" in html_text
+                assert "SudoWin" in html_text
                 assert "/*__INLINE_JS__*/" not in html_text
                 assert len(html_text) > 5000
 

@@ -16,12 +16,12 @@ window.__ModuleLoader__.load({
 
     const LOCALES = {
       zh: {
-        nav: '桌面操控',
-        settingsTab: 'WinUIA 桌面操控',
+        nav: 'SudoWin',
+        settingsTab: 'SudoWin',
       },
       en: {
-        nav: 'Desktop',
-        settingsTab: 'WinUIA Control',
+        nav: 'SudoWin',
+        settingsTab: 'SudoWin',
       },
     };
 
@@ -505,13 +505,13 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 null,
-                h('h1', { className: 'dwu-h1' }, 'WinUIA 桌面操控中心'),
+                h('h1', { className: 'dwu-h1' }, 'SudoWin'),
                 h(
                   'p',
                   { className: 'dwu-sub' },
                   ks.tripped
-                    ? '全局急停已熔断 · 所有桌面写入动作已拦截'
-                    : `DSH 专属面板 · 引擎=${(dash?.settings?.ocr_engine || 'auto').toUpperCase()} · 与 Antigravity / AstrBot 共享热重载护栏`
+                    ? '全局急停已熔断 · 所有 Windows 写入动作已拦截'
+                    : `Windows 桌面授权与自动化中枢 · 引擎=${(dash?.settings?.ocr_engine || 'auto').toUpperCase()} · 多端共享热重载护栏`
                 )
               )
             ),
@@ -597,7 +597,7 @@ window.__ModuleLoader__.load({
               'div',
               null,
               h('div', { className: 'dwu-eyebrow' }, ks.tripped ? '紧急熔断已激活' : '安全护栏运行中'),
-              h('div', { className: 'dwu-hero-title' }, ks.tripped ? '全部桌面操控工具已锁定' : 'Windows 桌面操控已就绪'),
+              h('div', { className: 'dwu-hero-title' }, ks.tripped ? '全部自动化动作已锁定' : 'Windows 授权中枢已就绪'),
               h(
                 'div',
                 { className: 'dwu-hero-meta' },

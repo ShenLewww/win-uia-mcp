@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "win-uia-mcp"
 version = "0.1.0"
-description = "Lightweight, high-stability, ultra-low-token Windows Desktop Control MCP Server using native UI Automation"
+description = "SudoWin (win-uia-mcp): Windows Desktop Authorization & Automation Hub — ultra-low-token 3-layer UIA/WinRT-OCR MCP Server"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

@@ -238,8 +238,8 @@ PANEL_ENTRYPOINTS_META: dict[str, Any] = {
     "ui": {"resourceUri": PANEL_APP_URI},
     "com.google.antigravity/ui": {
         "entrypoints": [
-            {"type": "aux_pane", "title": "WinUIA 控制面板", "hideFloatingComposer": True},
-            {"type": "global", "title": "WinUIA 控制面板"},
+            {"type": "aux_pane", "title": "SudoWin", "hideFloatingComposer": True},
+            {"type": "global", "title": "SudoWin"},
         ]
     },
 }

@@ -1,7 +1,7 @@
 {
   "name": "dsh-win-uia",
   "version": "0.1.0",
-  "description": "Windows 桌面操控控制面板（WinUIA MCP）：三层感知省 Token 看板、按 DSH 工作区差异化权限控制（完整操控 / 只读感知 / 禁用）、一键急停与屏幕底部不抢焦点全局热键审批浮卡、自身 Harness 保护开关、实时脱敏操作流与环境一键体检。",
+  "description": "SudoWin — Windows 桌面授权与自动化中枢（DSH 原生插件）：三层 UIA/WinRT-OCR 省 Token 看板、按 DSH 工作区差异化授权（完整 / 只读 / 禁用）、一键急停、不抢焦点全局热键果冻音底部审批浮卡、自身 Harness 保护开关与环境一键体检。",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -73,8 +73,8 @@
   },
   "dshhub": {
     "schemaVersion": 1,
-    "displayName": "WinUIA 桌面操控面板",
-    "summary": "DSH 专属 Windows 桌面操控控制面板：按工作区差异化授权、三层省 Token/省费看板、一键急停、底部不抢焦点全局热键果冻音审批浮卡与环境一键体检。",
+    "displayName": "SudoWin",
+    "summary": "Windows 桌面授权与自动化中枢：按 DSH 工作区差异化授权、三层 UIA/WinRT-OCR 省 Token 看板、一键急停与不抢焦点全局热键底部审批浮卡。",
     "categories": [
       "桌面操控",
       "安全",

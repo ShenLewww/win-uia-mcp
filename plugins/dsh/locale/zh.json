@@ -1,6 +1,6 @@
 {
-  "nav": "桌面操控",
-  "settingsTab": "WinUIA 桌面操控",
-  "title": "WinUIA 桌面操控中心",
-  "subtitle": "DSH 专属控制面板 · 三层极省 Token 感知与工作区安全护栏"
+  "nav": "SudoWin",
+  "settingsTab": "SudoWin",
+  "title": "SudoWin",
+  "subtitle": "Windows 桌面授权与自动化中枢 · 三层极省 Token 感知与工作区安全护栏"
 }

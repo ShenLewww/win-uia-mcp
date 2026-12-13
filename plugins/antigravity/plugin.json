@@ -1,7 +1,7 @@
 {
   "name": "win-uia-control",
-  "displayName": "WinUIA Desktop Control",
-  "description": "Ultra-low-token Windows desktop automation with 3-layer perception (UIA -> 0.2s WinRT OCR -> Screenshot), 0-token frame diff, and a minimalist interactive security control panel.",
+  "displayName": "SudoWin",
+  "description": "SudoWin (WinUIA MCP): Windows Desktop Authorization & Automation Hub with 3-layer UIA/WinRT-OCR perception, 0-token frame diff, and a minimalist interactive control panel.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "打开 WinUIA 控制面板查看当前护栏与省 Token 统计",

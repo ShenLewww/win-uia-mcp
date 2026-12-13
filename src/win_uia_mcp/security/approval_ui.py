@@ -636,7 +636,7 @@ def _run_bottom_card(payload: dict[str, Any]) -> str:
         outline="",
     )
 
-    title_text = "WinUIA 操作确认（预览）" if is_preview else "WinUIA 操作确认"
+    title_text = "SudoWin · 授权确认（预览）" if is_preview else "SudoWin · 授权确认"
     tk.Label(
         top_row,
         text=title_text,
